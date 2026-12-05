@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Värmeflödet">
+  <rect width="48" height="48" rx="11" fill="#0E7C7B"/>
+  <path d="M11 17 q4 -3 8 0 q4 3 8 0 q4 -3 8 0" fill="none" stroke="#FBF6EC" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M11 24 q4 -3 8 0 q4 3 8 0 q4 -3 8 0" fill="none" stroke="#FBF6EC" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M11 31 q4 -3 8 0 q4 3 8 0" fill="none" stroke="#E76F51" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M34 31 h5 l-2.6 -3.4 M39 31 l-2.6 3.4" fill="none" stroke="#E76F51" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
