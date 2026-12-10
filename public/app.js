@@ -20,15 +20,10 @@ function saga(text) {
   if (window.__rost) window.__rost(text);
   else console.warn('saknar mp3:', text);
 }
-function lasTid(text, minMs, fardig) {
-  saga(text);
-  const start = Date.now();
-  const min = minMs || 1200;
-  (function vanta() {
-    const spelar = window.__rostSpelar && window.__rostSpelar();
-    if ((Date.now() - start >= min && !spelar) || Date.now() - start > 6000) fardig();
-    else setTimeout(vanta, 150);
-  })();
+/* Nästa: rösten får läsa klart förklaringen tills barnet trycker. Ingen klocka går vidare. */
+function visaNasta() {
+  $('nastarad').hidden = false;
+  $('nasta').scrollIntoView({ block: 'nearest' });
 }
 
 /* ---------- Kotten ---------- */
@@ -231,8 +226,9 @@ function nasta() {
   S.prov = 0; S.klar = false;
   const lista = uppgifter(S.niva);
   S.idx++;
-  if (S.idx >= lista.length) { nivaKlar(); return; }
+  if (S.idx >= lista.length) { $('nastarad').hidden = true; nivaKlar(); return; }
   const u = lista[S.idx];
+  $('nastarad').hidden = true;
   $('forklaring').textContent = '';
   $('svarsrad').innerHTML = '';
   $('fraga').textContent = u.fraga;
@@ -277,7 +273,9 @@ function rattSvar(knapp) {
   $('stjarnText').textContent = String(S.stjarnor);
   $('forklaring').textContent = (stjarna ? '★ ' : '') + u.forkl;
   saga(KS.fraser.ratt);
-  window.setTimeout(() => lasTid(u.forkl, 1400, nasta), 900);
+  const niva = S.niva, idx = S.idx;
+  window.setTimeout(() => { if (S.fas === 'spel' && S.klar && S.niva === niva && S.idx === idx) saga(u.forkl); }, 900);
+  visaNasta();
 }
 function felSvar(knapp) {
   S.prov++;
@@ -333,8 +331,8 @@ function koppla() {
   document.querySelectorAll('#nivaVal .nivaknapp').forEach(k => {
     k.addEventListener('click', () => { S.stjarnor = 0; $('stjarnText').textContent = '0'; startaNiva(parseInt(k.dataset.niva, 10)); });
   });
+  $('nasta').addEventListener('click', () => { if (S.fas === 'spel' && S.klar) nasta(); });
   $('igen').addEventListener('click', () => { S.stjarnor = 0; $('stjarnText').textContent = '0'; startaNiva(1); });
-  document.addEventListener('pointerdown', () => { if (window.__rostVakna) window.__rostVakna(); }, { once: true });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
